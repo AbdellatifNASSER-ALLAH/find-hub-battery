@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "description": "Monitor your Android device battery through Google Find Hub.",
   "permissions": [
-    "storage"
+    "storage",
+    "alarms",
+    "tabs"
   ],
   "host_permissions": [
     "https://www.google.com/android/find*",

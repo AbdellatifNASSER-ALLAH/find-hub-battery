@@ -6,6 +6,7 @@ const deviceNameElement = document.getElementById('device-name');
 const percentageElement = document.getElementById('percentage');
 const statusElement = document.getElementById('status');
 const updatedAtElement = document.getElementById('updated-at');
+let currentBatteryInfo = null;
 
 function formatStatus(status) {
   if (status.includes('charging')) {
@@ -28,6 +29,7 @@ async function loadBatteryInfo() {
     emptyStateElement.hidden = false;
     return;
   }
+  currentBatteryInfo = batteryInfo;
   connectionElement.textContent = getDataFreshness(batteryInfo.updatedAt);
   batteryInfoElement.hidden = false;
   emptyStateElement.hidden = true;
@@ -61,3 +63,10 @@ function getDataFreshness(timestamp) {
   const hours = Math.floor(minutes / 60);
   return `Updated ${hours} hours ago`;
 }
+
+setInterval(() => {
+  if (!currentBatteryInfo) return;
+
+  connectionElement.textContent =
+    getDataFreshness(currentBatteryInfo.updatedAt);
+}, 60_000);

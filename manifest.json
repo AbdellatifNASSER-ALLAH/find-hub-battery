@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Find Hub Battery Monitor",
+  "version": "0.1.0",
+  "description": "Monitor your Android device battery through Google Find Hub.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.google.com/android/find*",
+    "https://android.com/find*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/android/find*",
+        "https://android.com/find*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}

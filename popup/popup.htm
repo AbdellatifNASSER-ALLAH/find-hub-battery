@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Hub Battery</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Find Hub Battery</h1>
+      <span id="connection">Checking...</span>
+    </header>
+
+    <section id="battery-info" hidden>
+      <h2 id="device-name">Android device</h2>
+
+      <div class="battery-level">
+        <span id="percentage">--%</span>
+      </div>
+
+      <p id="status">Unknown status</p>
+      <p id="updated-at">Not updated yet</p>
+    </section>
+
+    <section id="empty-state" hidden>
+      <p>No battery information available.</p>
+      <a href="https://www.google.com/android/find" target="_blank">
+        Open Google Find Hub
+      </a>
+    </section>
+  </main>
+</body>
+</html>

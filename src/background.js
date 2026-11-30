@@ -1,16 +1,41 @@
+const BADGE_COLOR = '#16A34A';
+
+async function updateBadge(battery) {
+  await chrome.storage.local.set({
+    batteryInfo: battery,
+  });
+
+  await chrome.action.setBadgeText({
+    text: `${battery.percentage}%`,
+  });
+
+  await chrome.action.setBadgeBackgroundColor({
+    color: BADGE_COLOR,
+  });
+}
+
+// Restore the last saved battery when the service worker starts.
+async function restoreBattery() {
+  const { batteryInfo } = await chrome.storage.local.get('batteryInfo');
+
+  if (batteryInfo) {
+    await chrome.action.setBadgeText({
+      text: `${batteryInfo.percentage}%`,
+    });
+
+    await chrome.action.setBadgeBackgroundColor({
+      color: BADGE_COLOR,
+    });
+  }
+}
 
 chrome.runtime.onMessage.addListener((message) => {
   if (message.type !== 'BATTERY_UPDATE') return;
 
-  const { percentage } = message.data;
+  updateBadge(message.data);
 
-  chrome.action.setBadgeText({
-    text: `${percentage}%`,
-  });
-
-  chrome.action.setBadgeBackgroundColor({
-    color: '#16A34A',
-  });
-
-  console.log('[Background] Battery updated:', percentage);
+  console.log('[Background] Battery updated:', message.data);
 });
+
+restoreBattery();
+

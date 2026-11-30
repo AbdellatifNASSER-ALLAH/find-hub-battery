@@ -1,3 +1,8 @@
+function getDeviceName() {
+  return document.querySelector('.CMEZce')
+    ?.textContent.trim() || 'Android device';
+}
+
 function getBatteryInfo() {
   const batteryElement = document.querySelector(
     '.PFbqoe[data-battery]'
@@ -10,10 +15,11 @@ function getBatteryInfo() {
   if (!batteryElement || !percentageElement) {
     return null;
   }
-
   return {
+    deviceName: getDeviceName(),
     percentage: percentageElement.textContent.trim().replace('%', ''),
     status: batteryElement.dataset.battery,
+    updatedAt: Date.now(),
   };
 }
 
@@ -25,7 +31,11 @@ function observeBattery() {
 
     if (!battery) return;
 
-    const batteryValue = JSON.stringify(battery);
+    const batteryValue = JSON.stringify({
+      deviceName: battery.deviceName,
+      percentage: battery.percentage,
+      status: battery.status,
+    });
 
     if (batteryValue === lastBattery) return;
 

@@ -28,8 +28,7 @@ async function loadBatteryInfo() {
     emptyStateElement.hidden = false;
     return;
   }
-
-  connectionElement.textContent = 'Last known data';
+  connectionElement.textContent = getDataFreshness(batteryInfo.updatedAt);
   batteryInfoElement.hidden = false;
   emptyStateElement.hidden = true;
 
@@ -46,3 +45,19 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     loadBatteryInfo();
   }
 });
+
+function getDataFreshness(timestamp) {
+  const elapsed = Date.now() - timestamp;
+  const minutes = Math.floor(elapsed / 60000);
+
+  if (minutes < 2) {
+    return 'Up to date';
+  }
+
+  if (minutes < 60) {
+    return `Updated ${minutes} minutes ago`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  return `Updated ${hours} hours ago`;
+}
